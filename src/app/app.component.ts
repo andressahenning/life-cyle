@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { InputComponent } from './components/input/input.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
+  imports: [InputComponent]
 })
 export class AppComponent {
-  title = 'life-cycle';
+  title = 'app-lista-de-compras';
+
+  constructor() { }
 }
