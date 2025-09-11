@@ -1,4 +1,4 @@
-import { Item } from 'src/app/interfaces/i-item';
+import { Item } from './../interfaces/i-item';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -10,19 +10,19 @@ export class ListaDeCompraService {
     {
       "id": 1,
       "nome": "Queijo prato",
-      "data": "Segunda-feira (31/10/2022) às 08:30",
+      "data": "Segunda-feira (09/09/2025) às 08:30",
       "comprado": false
     },
     {
       "id": 2,
       "nome": "Leite integral",
-      "data": "Segunda-feira (31/10/2022) às 08:30",
+      "data": "Segunda-feira (09/09/2025) às 08:30",
       "comprado": false
     },
     {
       "id": 3,
       "nome": "Mamão papaia",
-      "data": "Segunda-feira (31/10/2022) às 08:30",
+      "data": "Segunda-feira (09/09/2025) às 08:30",
       "comprado": true
     },
   ]
@@ -33,5 +33,21 @@ export class ListaDeCompraService {
 
   getListaDeCompra(){
     return this.listaDeCompra;
+  }
+
+  criarItem(nomedoItem: string){
+    const id = this.listaDeCompra.length + 1;
+    const item : Item = {
+      id: id,
+      nome: nomedoItem,
+      data: new Date().toLocaleDateString('pt-BR'),
+      comprado: false
+    };
+    return item;
+  }
+
+  adicionarItemNaLista(nomDoItem: string) {
+    const item = this.criarItem(nomDoItem);
+    this.listaDeCompra.push(item);
   }
 }
