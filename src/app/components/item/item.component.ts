@@ -1,9 +1,8 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, Output, EventEmitter } from '@angular/core';
 import { Item } from '@app/interfaces/i-item';
 import { NgIf } from '@angular/common';
 import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
-
 
 @Component({
   selector: 'app-item',
@@ -13,6 +12,8 @@ import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 })
 export class ItemComponent implements OnInit, OnChanges {
   @Input() item!: Item;
+  @Output() emitirItemParaEditar = new EventEmitter();
+
   faTrash = faTrash; 
   faPen = faPen;
 
@@ -28,5 +29,9 @@ export class ItemComponent implements OnInit, OnChanges {
   
   ngOnChanges(): void {
        
+  }
+
+  editarItem() {
+    this.emitirItemParaEditar.emit(this.item);
   }
 }
