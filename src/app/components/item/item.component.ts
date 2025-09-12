@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { Item } from '@app/interfaces/i-item';
 import { NgIf } from '@angular/common';
 import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
@@ -10,9 +10,10 @@ import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
   styleUrls: ['./item.component.css'],
   imports: [FontAwesomeModule, NgIf]
 })
-export class ItemComponent implements OnInit, OnChanges {
+export class ItemComponent implements OnInit, OnChanges, OnDestroy {
   @Input() item!: Item;
   @Output() emitirItemParaEditar = new EventEmitter();
+  @Output() emitirIdParaDeletar = new EventEmitter();
 
   faTrash = faTrash; 
   faPen = faPen;
@@ -41,5 +42,14 @@ export class ItemComponent implements OnInit, OnChanges {
     }else{
       this.item.comprado = true;
     }
+  }
+
+  deletarItem() {
+    console.log('Testando deletarItem')
+    this.emitirIdParaDeletar.emit(this.item.id);
+  }
+
+  ngOnDestroy() {
+    console.log('Done!')
   }
 }
