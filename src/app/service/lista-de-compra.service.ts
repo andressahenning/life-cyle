@@ -1,34 +1,28 @@
 import { Item } from './../interfaces/i-item';
-import { Injectable } from '@angular/core';
+import { Injectable, PLATFORM_ID, Inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ListaDeCompraService {
 
-  private listaDeCompra: Item[] = [
-    {
-      "id": 1,
-      "nome": "Queijo prato",
-      "data": "Segunda-feira (09/09/2025) às 08:30",
-      "comprado": false
-    },
-    {
-      "id": 2,
-      "nome": "Leite integral",
-      "data": "Segunda-feira (09/09/2025) às 08:30",
-      "comprado": false
-    },
-    {
-      "id": 3,
-      "nome": "Mamão papaia",
-      "data": "Segunda-feira (09/09/2025) às 08:30",
-      "comprado": true
-    },
-  ]
+  private listaDeCompra: Item[] = []
 
-  constructor() {
-    console.log('Instanciando dependências necessárias para o serviço.');
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
+
+  carregarItens() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.listaDeCompra = JSON.parse(localStorage.getItem('itens') || '[]');
+    }
+  }
+
+  salvarItens() {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('itens', JSON.stringify(this.listaDeCompra));
+    }
   }
 
   getListaDeCompra(){
@@ -49,6 +43,8 @@ export class ListaDeCompraService {
   adicionarItemNaLista(nomDoItem: string) {
     const item = this.criarItem(nomDoItem);
     this.listaDeCompra.push(item);
+    this.salvarItens();
+    // this.atualizarLocalStorage();
   }
 
   editarItemDaLista(itemAntigo: Item, nomeEditadoDoItem: string) {
@@ -60,5 +56,11 @@ export class ListaDeCompraService {
     };
     const id = itemAntigo.id;
     this.listaDeCompra.splice(Number(id)-1, 1, itemEditado);
+    this.salvarItens();
+    // this.atualizarLocalStorage();
+  }
+
+  atualizarLocalStorage(){
+    localStorage.setItem('itens', JSON.stringify(this.listaDeCompra));
   }
 }
